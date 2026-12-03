@@ -1,6 +1,6 @@
-# Breakfast in Bed LX — Plano & Posts (Ciclo #672)
+# Breakfast in Bed LX — Plano & Posts (Ciclo #675)
 
-- **Atualizado (UTC):** 2026-12-02 09:46
+- **Atualizado (UTC):** 2026-12-03 14:08
 - **Meta operacional:** Mínimo de **20 reservas/dia**
 - **Site oficial:** https://breakfastinbedlx.com
 - **Ângulo ativo:** Manhãs tranquilas em Lisboa (Hóspedes)
