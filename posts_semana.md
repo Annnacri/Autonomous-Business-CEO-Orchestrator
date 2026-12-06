@@ -1,24 +1,24 @@
-# Breakfast in Bed LX — Plano & Posts (Ciclo #680)
+# Breakfast in Bed LX — Plano & Posts (Ciclo #681)
 
-- **Atualizado (UTC):** 2026-12-06 04:50
+- **Atualizado (UTC):** 2026-12-06 19:39
 - **Meta operacional:** Mínimo de **20 reservas/dia**
 - **Site oficial:** https://breakfastinbedlx.com
-- **Ângulo ativo:** Escala de reservas e conveniência (Foco Direto)
+- **Ângulo ativo:** Manhãs tranquilas em Lisboa (Hóspedes)
 
 ---
 
 ## Português (PT)
 
-Menos correria de manhã, mais sabor à mesa. Se estás hospedado em Lisboa ou geres alojamentos na cidade, pede o teu pequeno-almoço em breakfastinbedlx.com e garante manhãs mais práticas para quem chega.
+Acordar em Lisboa sem pressas e receber o pequeno-almoço diretamente onde estás faz toda a diferença no ritmo do dia. No Breakfast in Bed LX, preparas tudo em minutos em breakfastinbedlx.com para começar a manhã com calma antes de sair.
 
 ---
 
 ## English (EN)
 
-Less morning rush, more flavor on the table. Whether you are staying in Lisbon or managing local stays, order at breakfastinbedlx.com and make mornings smoother for every guest.
+Waking up in Lisbon without rushing and having breakfast delivered straight to where you are changes the whole pace of your morning. With Breakfast in Bed LX, order in minutes at breakfastinbedlx.com and start the day unhurried before exploring.
 
 ---
 
 ## Hashtags
 
-#BreakfastInBedLX #LisbonFood #Lisboa #MorningInLisbon #TravelLisbon #RoomServiceLX
+#BreakfastInBedLX #Lisboa #PequenoAlmocoLisboa #LisbonBreakfast #VisitLisbon #SlowMorning
