@@ -1,24 +1,24 @@
-# Breakfast in Bed LX — Plano & Posts (Ciclo #682)
+# Breakfast in Bed LX — Plano & Posts (Ciclo #684)
 
-- **Atualizado (UTC):** 2026-12-07 05:10
+- **Atualizado (UTC):** 2026-12-08 00:57
 - **Meta operacional:** Mínimo de **20 reservas/dia**
 - **Site oficial:** https://breakfastinbedlx.com
-- **Ângulo ativo:** Parceria QR Code para Alojamentos Locais (B2B)
+- **Ângulo ativo:** Manhãs tranquilas em Lisboa (Hóspedes)
 
 ---
 
 ## Português (PT)
 
-Tens um Alojamento Local ou guesthouse em Lisboa e queres elevar a experiência dos hóspedes sem complicações na operação? O Breakfast in Bed LX disponibiliza cartões com QR Code para o quarto, ligando os teus hóspedes a breakfastinbedlx.com de forma simples.
+Acordar em Lisboa sem pressas e receber o pequeno-almoço diretamente onde estás faz toda a diferença no ritmo do dia. No Breakfast in Bed LX, preparas tudo em minutos em breakfastinbedlx.com para começar a manhã com calma antes de sair.
 
 ---
 
 ## English (EN)
 
-Running an Alojamento Local or guesthouse in Lisbon and want to elevate guest mornings without adding operational friction? Breakfast in Bed LX offers room QR code cards connecting your guests to breakfastinbedlx.com effortlessly.
+Waking up in Lisbon without rushing and having breakfast delivered straight to where you are changes the whole pace of your morning. With Breakfast in Bed LX, order in minutes at breakfastinbedlx.com and start the day unhurried before exploring.
 
 ---
 
 ## Hashtags
 
-#AlojamentoLocal #LisboaAL #HospitalityLisbon #BreakfastInBedLX #GuestExperience #LisbonHosts
+#BreakfastInBedLX #Lisboa #PequenoAlmocoLisboa #LisbonBreakfast #VisitLisbon #SlowMorning
