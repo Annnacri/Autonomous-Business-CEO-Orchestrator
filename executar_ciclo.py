@@ -1,4 +1,4 @@
-import csv
+﻿import csv
 import json
 import os
 import time
@@ -9,7 +9,7 @@ from pathlib import Path
 
 CSV_PATH = Path("contactos_7_bairros.csv")
 LOG_PATH = Path("envios_log.csv")
-LIMITE = int(os.environ.get("LIMITE_ENVIOS", "1"))
+LIMITE = int(os.environ.get("LIMITE_ENVIOS", "15"))
 PAUSA = float(os.environ.get("PAUSA_ENVIOS", "2"))
 
 BAIRROS_VALIDOS = {
@@ -80,7 +80,7 @@ def enviar_brevo(destinatario: str, assunto: str, corpo: str) -> tuple[bool, str
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
+            "Content-Type": "application/json",`n            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) BreakfastInBedLX/1.0",
         },
         method="POST",
     )
@@ -152,3 +152,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
