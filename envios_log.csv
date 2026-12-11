@@ -1,0 +1,13 @@
+timestamp,email,status,detalhe
+2026-12-02 19:21:37,reservas@alfamapatio.pt,erro,"HTTPError 401: {""message"":""Key not found"",""code"":""unauthorized""}
+"
+2026-12-02 19:22:18,reservas@alfamapatio.pt,erro,"HTTPError 401: {""message"":""Key not found"",""code"":""unauthorized""}
+"
+2026-12-02 19:27:29,reservas@alfamapatio.pt,erro,"HTTPError 403: error code: 1010
+"
+2026-12-02 19:28:02,reservas@alfamapatio.pt,erro,"HTTPError 403: error code: 1010
+"
+2026-12-02 19:33:20,reservas@alfamapatio.pt,erro,"HTTPError 403: error code: 1010
+"
+2026-12-02 19:33:20,reservas@alfamapatio.pt,erro,"HTTPError 403: error code: 1010
+"
