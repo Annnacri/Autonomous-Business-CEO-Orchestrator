@@ -1,7 +1,9 @@
-﻿import csv
+
+import csv
 import json
 import os
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -9,8 +11,9 @@ from pathlib import Path
 
 CSV_PATH = Path("contactos_7_bairros.csv")
 LOG_PATH = Path("envios_log.csv")
-LIMITE = int(os.environ.get("LIMITE_ENVIOS", "15"))
-PAUSA = float(os.environ.get("PAUSA_ENVIOS", "2"))
+LIMITE = int(os.environ.get("LIMITE_ENVIOS", "10"))
+PAUSA = float(os.environ.get("PAUSA_SEGUNDOS", os.environ.get("PAUSA_ENVIOS", "20")))
+URL_OFICIAL = "https://www.breakfastinbedlx.com/"
 
 BAIRROS_VALIDOS = {
     "penha de franca",
@@ -24,11 +27,9 @@ BAIRROS_VALIDOS = {
 
 
 def normalizar_texto(texto: str) -> str:
-    mapa = str.maketrans(
-        "??????????????????????????????????????????????",
-        "aaaaaeeeeiiiiooooouuuucAAAAAEEEEIIIIOOOOOUUUUC",
-    )
-    return (texto or "").translate(mapa).strip()
+    sem_acentos = unicodedata.normalize("NFKD", texto or "")
+    limpo = "".join(ch for ch in sem_acentos if not unicodedata.combining(ch))
+    return limpo.strip()
 
 
 def registar_log(email: str, status: str, detalhe: str) -> None:
@@ -52,8 +53,8 @@ def montar_email(contacto: dict) -> tuple[str, str]:
         f"With a room QR code card for guests in {zona}, travelers order directly online "
         f"for next-day morning delivery (orders close at 23:00), while your property earns a "
         f"10% commission paid via MB WAY on Mondays - with zero setup fees and no extra kitchen work.\n\n"
-        f"Host sign-up, QR code poster, and menus: https://breakfastinbedlx.com/\n\n"
-        f"Best regards,\nAna Alves\nBreakfast in Bed LX\nhttps://breakfastinbedlx.com/"
+        f"Host sign-up, QR code poster, and menus: {URL_OFICIAL}\n\n"
+        f"Best regards,\nAna Alves\nBreakfast in Bed LX\n{URL_OFICIAL}"
     )
     return assunto, corpo
 
@@ -80,7 +81,8 @@ def enviar_brevo(destinatario: str, assunto: str, corpo: str) -> tuple[bool, str
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",`n            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) BreakfastInBedLX/1.0",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) BreakfastInBedLX/1.0",
         },
         method="POST",
     )
@@ -152,4 +154,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
