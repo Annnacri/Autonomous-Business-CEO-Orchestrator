@@ -14,16 +14,24 @@ jobs:
     steps:
       - name: Checkout repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      - name: Instalar dependencias (se existirem)
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
       - name: Executar envios diarios
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LIMITE_ENVIOS: '10'
           PAUSA_SEGUNDOS: '20'
         run: python executar_ciclo.py
@@ -32,6 +40,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contactos.csv envios_log.csv
-          git diff --staged --quiet || git commit -m "Atualizar estado da campanha B2B"
-          git push
+          git add -f contactos*.csv envios_log.csv rascunhos_para_envio.txt 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Atualizar estado da campanha B2B"
+            git pull --rebase origin main || git pull --rebase origin master
+            git push
+          fi
