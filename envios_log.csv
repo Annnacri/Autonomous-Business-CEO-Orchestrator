@@ -11,3 +11,6 @@ timestamp,email,status,detalhe
 "
 2026-12-02 19:33:20,reservas@alfamapatio.pt,erro,"HTTPError 403: error code: 1010
 "
+2026-12-14 01:17:29,reservas@alfamapatio.pt,erro,RESEND_API_KEY em falta
+2026-12-14 01:17:29,info@gracaview.pt,erro,RESEND_API_KEY em falta
+2026-12-14 01:17:29,hi@casadellartelisbon.com,erro,RESEND_API_KEY em falta
