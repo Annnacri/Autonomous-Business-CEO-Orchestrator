@@ -1,4 +1,4 @@
-﻿name: Breakfast in Bed LX - Campanha B2B
+name: Breakfast in Bed LX - Campanha B2B
 
 on:
   schedule:
@@ -31,6 +31,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LIMITE_ENVIOS: '10'
           PAUSA_SEGUNDOS: '20'
@@ -40,9 +41,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f contactos*.csv envios_log.csv rascunhos_para_envio.txt 2>/dev/null || true
+          git add -f contatos*.csv envios_log.csv rascunhos_para_envio.txt 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "Atualizar estado da campanha B2B"
-            git pull --rebase origin main || git pull --rebase origin master
+            git pull --rebase -X ours origin main || git pull --rebase -X ours origin master
             git push
           fi
