@@ -1,4 +1,4 @@
-﻿name: Breakfast in Bed LX - Posts 12h/12h
+name: Agente Redes Sociais - Breakfast in Bed LX
 
 on:
   schedule:
@@ -12,8 +12,10 @@ jobs:
   gerar-posts:
     runs-on: ubuntu-latest
     steps:
-      - name: Descarregar repositório
+      - name: Descarregar repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -21,12 +23,18 @@ jobs:
           python-version: '3.11'
 
       - name: Executar Agente de Redes Sociais
+        env:
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python gerar_posts.py
 
-      - name: Guardar posts_semana.md no repositório
+      - name: Guardar posts_semana.md no repositorio
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Agente Social Media"
           git add posts_semana.md
-          git diff --staged --quiet || git commit -m "chore: atualizar posts 12h/12h"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: atualizar posts 12h/12h"
+            git pull --rebase -X ours origin main || git pull --rebase -X ours origin master
+            git push
+          fi

@@ -1,4 +1,7 @@
-﻿from datetime import datetime
+import json
+import os
+import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 now = datetime.utcnow()
@@ -6,38 +9,39 @@ ciclo = (now.timetuple().tm_yday * 2) + (1 if now.hour >= 12 else 0)
 
 angulos = [
     {
-        "tema": "Manhãs tranquilas em Lisboa (Hóspedes)",
+        "tema": "Manhãs tranquilas em Alfama, Graça e São Vicente (Hóspedes)",
         "pt": (
-            "Acordar em Lisboa sem pressas e receber o pequeno-almoço diretamente onde estás faz toda a diferença no ritmo do dia. "
-            "No Breakfast in Bed LX, preparas tudo em minutos em breakfastinbedlx.com para começar a manhã com calma antes de sair."
+            "Acordar em Alfama, Graça, São Vicente, Arroios ou Penha de França sem pressas e receber o pequeno-almoço "
+            "diretamente no apartamento faz toda a diferença na viagem. Pede em 2 minutos em https://breakfastinbedlx.com."
         ),
         "en": (
-            "Waking up in Lisbon without rushing and having breakfast delivered straight to where you are changes the whole pace of your morning. "
-            "With Breakfast in Bed LX, order in minutes at breakfastinbedlx.com and start the day unhurried before exploring."
+            "Waking up in Alfama, Graça, São Vicente, Arroios or Penha de França with zero rush and fresh breakfast "
+            "delivered straight to your apartment changes your whole morning in Lisbon. Order in 2 minutes at https://breakfastinbedlx.com."
         ),
-        "tags": "#BreakfastInBedLX #Lisboa #PequenoAlmocoLisboa #LisbonBreakfast #VisitLisbon #SlowMorning",
+        "tags": "#BreakfastInBedLX #Alfama #GracaLisboa #LisbonBreakfast #VisitLisbon #SlowMorning",
     },
     {
-        "tema": "Parceria QR Code para Alojamentos Locais (B2B)",
+        "tema": "Parceria QR Code sem trabalho para Alojamentos Locais (B2B)",
         "pt": (
-            "Tens um Alojamento Local ou guesthouse em Lisboa e queres elevar a experiência dos hóspedes sem complicações na operação? "
-            "O Breakfast in Bed LX disponibiliza cartões com QR Code para o quarto, ligando os teus hóspedes a breakfastinbedlx.com de forma simples."
+            "Tens um Alojamento Local em Alfama, Graça, São Vicente, Arroios ou Penha de França? "
+            "Oferece pequeno-almoço no quarto aos teus hóspedes sem trabalho operacional: enviamos cartões com QR Code "
+            "prontos para o quarto ligados a https://breakfastinbedlx.com."
         ),
         "en": (
-            "Running an Alojamento Local or guesthouse in Lisbon and want to elevate guest mornings without adding operational friction? "
-            "Breakfast in Bed LX offers room QR code cards connecting your guests to breakfastinbedlx.com effortlessly."
+            "Hosting an Alojamento Local in Alfama, Graça, São Vicente, Arroios or Penha de França? "
+            "Offer in-room breakfast with zero operational work: we provide ready-to-place QR code cards linking guests directly to https://breakfastinbedlx.com."
         ),
-        "tags": "#AlojamentoLocal #LisboaAL #HospitalityLisbon #BreakfastInBedLX #GuestExperience #LisbonHosts",
+        "tags": "#AlojamentoLocal #LisboaAL #HospitalityLisbon #BreakfastInBedLX #Alfama #Arroios",
     },
     {
-        "tema": "Escala de reservas e conveniência (Foco Direto)",
+        "tema": "Pequeno-almoço artesanal entregue à porta em Lisboa (Conversão Direta)",
         "pt": (
-            "Menos correria de manhã, mais sabor à mesa. Se estás hospedado em Lisboa ou geres alojamentos na cidade, "
-            "pede o teu pequeno-almoço em breakfastinbedlx.com e garante manhãs mais práticas para quem chega."
+            "Menos correria à procura de café, mais sabor à mesa antes de explorar Lisboa. "
+            "Entregas rápidas em Penha de França, Graça, São Vicente, Alfama e Arroios. Reserva já em https://breakfastinbedlx.com."
         ),
         "en": (
-            "Less morning rush, more flavor on the table. Whether you are staying in Lisbon or managing local stays, "
-            "order at breakfastinbedlx.com and make mornings smoother for every guest."
+            "Skip the morning search for a table—enjoy fresh artisan breakfast delivered to your door in "
+            "Penha de França, Graça, São Vicente, Alfama and Arroios. Book now at https://breakfastinbedlx.com."
         ),
         "tags": "#BreakfastInBedLX #LisbonFood #Lisboa #MorningInLisbon #TravelLisbon #RoomServiceLX",
     },
@@ -48,7 +52,7 @@ escolhido = angulos[ciclo % len(angulos)]
 conteudo = f"""# Breakfast in Bed LX — Plano & Posts (Ciclo #{ciclo})
 
 - **Atualizado (UTC):** {now.strftime("%Y-%m-%d %H:%M")}
-- **Meta operacional:** Mínimo de **20 reservas/dia**
+- **Zonas de entrega:** Penha de França, Graça, São Vicente, Alfama e Arroios
 - **Site oficial:** https://breakfastinbedlx.com
 - **Ângulo ativo:** {escolhido["tema"]}
 
@@ -73,3 +77,27 @@ conteudo = f"""# Breakfast in Bed LX — Plano & Posts (Ciclo #{ciclo})
 
 Path("posts_semana.md").write_text(conteudo, encoding="utf-8")
 print("posts_semana.md gerado com sucesso.")
+
+webhook_url = os.getenv("SOCIAL_WEBHOOK_URL", "").strip()
+if webhook_url:
+    payload = json.dumps({
+        "ciclo": ciclo,
+        "tema": escolhido["tema"],
+        "texto_pt": f"{escolhido['pt']}\n\n{escolhido['tags']}",
+        "texto_en": f"{escolhido['en']}\n\n{escolhido['tags']}",
+        "link": "https://breakfastinbedlx.com",
+        "timestamp_utc": now.isoformat(),
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        webhook_url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            print(f"Webhook social disparado com sucesso (HTTP {resp.status}).")
+    except Exception as exc:
+        print(f"Aviso ao disparar webhook social: {exc}")
+else:
+    print("SOCIAL_WEBHOOK_URL nao configurado; apenas posts_semana.md atualizado.")
