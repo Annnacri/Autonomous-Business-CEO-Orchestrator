@@ -1,8 +1,9 @@
-name: Breakfast in Bed LX - Campanha B2B
+name: Breakfast in Bed LX - Campanha B2B Turbo
 
 on:
   schedule:
     - cron: '30 9 * * *'
+    - cron: '0 15 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,8 +34,8 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LIMITE_ENVIOS: '10'
-          PAUSA_SEGUNDOS: '20'
+          LIMITE_ENVIOS: '20'
+          PAUSA_SEGUNDOS: '25'
         run: python executar_ciclo.py
 
       - name: Guardar estado atualizado no CSV e Log
