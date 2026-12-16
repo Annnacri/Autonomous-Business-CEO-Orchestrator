@@ -1,24 +1,24 @@
-# Breakfast in Bed LX — Plano & Posts (Ciclo #698)
+# Breakfast in Bed LX — Plano & Posts (Ciclo #700)
 
-- **Atualizado (UTC):** 2026-12-15 09:08
-- **Meta operacional:** Mínimo de **20 reservas/dia**
+- **Atualizado (UTC):** 2026-12-16 05:23
+- **Zonas de entrega:** Penha de França, Graça, São Vicente, Alfama e Arroios
 - **Site oficial:** https://breakfastinbedlx.com
-- **Ângulo ativo:** Escala de reservas e conveniência (Foco Direto)
+- **Ângulo ativo:** Parceria QR Code sem trabalho para Alojamentos Locais (B2B)
 
 ---
 
 ## Português (PT)
 
-Menos correria de manhã, mais sabor à mesa. Se estás hospedado em Lisboa ou geres alojamentos na cidade, pede o teu pequeno-almoço em breakfastinbedlx.com e garante manhãs mais práticas para quem chega.
+Tens um Alojamento Local em Alfama, Graça, São Vicente, Arroios ou Penha de França? Oferece pequeno-almoço no quarto aos teus hóspedes sem trabalho operacional: enviamos cartões com QR Code prontos para o quarto ligados a https://breakfastinbedlx.com.
 
 ---
 
 ## English (EN)
 
-Less morning rush, more flavor on the table. Whether you are staying in Lisbon or managing local stays, order at breakfastinbedlx.com and make mornings smoother for every guest.
+Hosting an Alojamento Local in Alfama, Graça, São Vicente, Arroios or Penha de França? Offer in-room breakfast with zero operational work: we provide ready-to-place QR code cards linking guests directly to https://breakfastinbedlx.com.
 
 ---
 
 ## Hashtags
 
-#BreakfastInBedLX #LisbonFood #Lisboa #MorningInLisbon #TravelLisbon #RoomServiceLX
+#AlojamentoLocal #LisboaAL #HospitalityLisbon #BreakfastInBedLX #Alfama #Arroios
